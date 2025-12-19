@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030308">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- SEO Meta Tags -->
+    <title>VOLTAGE 2.0 | The Animated Experience</title>
+    <meta name="description" content="VOLTAGE - Saudi Arabia's Premier Exhibition & Neon Specialists. Creativity Engineered.">
+    <meta name="keywords" content="exhibitions, events, neon, Saudi Arabia, LED, conferences">
+    <meta name="author" content="VOLTAGE">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VOLTAGE 2.0 | The Animated Experience">
+    <meta property="og:description" content="Creativity Engineered - Premium exhibitions and neon solutions">
+    <meta property="og:url" content="https://voltage.sa">
+    <meta property="og:locale" content="ar_SA">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='25,2 48,15 48,35 25,48 2,35 2,15' fill='none' stroke='%2300FFFF' stroke-width='2'/%3E%3Cpath d='M18 20 L25 35 L32 20' stroke='%23FF00FF' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+    <!-- Mouse Follower -->
+    <div class="mouse-follower" id="mouseFollower">
+        <div class="follower-dot"></div>
+        <div class="follower-ring"></div>
+    </div>
+    <div class="mouse-trail" id="mouseTrail"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <svg class="loader-logo" viewBox="0 0 107.94 107.63" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="logo-path" points="60.81 78.84 46.95 78.84 0 107.59 107.71 107.63 60.81 78.84"/>
+                <polygon class="logo-path" points="46.97 65.02 60.83 64.96 107.68 0 .14 0 46.97 65.02"/>
+                <polygon class="logo-path" points="46.95 78.84 46.97 65.02 .14 0 0 107.59 46.95 78.84"/>
+                <polygon class="logo-path" points="60.83 64.96 60.81 78.84 107.71 107.63 107.68 0 60.83 64.96"/>
+            </svg>
+            <div class="loader-text">
+                <span class="loader-letter" data-letter="V">V</span>
+                <span class="loader-letter" data-letter="O">O</span>
+                <span class="loader-letter" data-letter="L">L</span>
+                <span class="loader-letter" data-letter="T">T</span>
+                <span class="loader-letter" data-letter="A">A</span>
+                <span class="loader-letter" data-letter="G">G</span>
+                <span class="loader-letter" data-letter="E">E</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="loader-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <canvas id="particles-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg class="nav-logo-svg" viewBox="0 0 107.94 107.63" xmlns="http://www.w3.org/2000/svg">
+                    <polygon class="nav-logo-path" points="60.81 78.84 46.95 78.84 0 107.59 107.71 107.63 60.81 78.84"/>
+                    <polygon class="nav-logo-path" points="46.97 65.02 60.83 64.96 107.68 0 .14 0 46.97 65.02"/>
+                    <polygon class="nav-logo-path" points="46.95 78.84 46.97 65.02 .14 0 0 107.59 46.95 78.84"/>
+                    <polygon class="nav-logo-path" points="60.83 64.96 60.81 78.84 107.71 107.63 107.68 0 60.83 64.96"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-en">VOLTAGE</span>
+                <span class="logo-ar">فولتج</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#about" class="nav-link"><span class="nav-link-text">من نحن</span><span class="nav-link-spark"></span></a></li>
+            <li><a href="#services" class="nav-link"><span class="nav-link-text">خدماتنا</span><span class="nav-link-spark"></span></a></li>
+            <li><a href="#portfolio" class="nav-link"><span class="nav-link-text">أعمالنا</span><span class="nav-link-spark"></span></a></li>
+            <li><a href="#process" class="nav-link"><span class="nav-link-text">آلية العمل</span><span class="nav-link-spark"></span></a></li>
+            <li><a href="#contact" class="nav-link"><span class="nav-link-text">تواصل معنا</span><span class="nav-link-spark"></span></a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="icon-sun">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </span>
+                <span class="icon-moon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </span>
+            </button>
+            <button type="button" class="lang-toggle" id="langToggle">EN</button>
+            <a href="#contact" class="nav-cta">
+                <span class="cta-text">ابدأ مشروعك</span>
+                <span class="cta-glow"></span>
+            </a>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#portfolio">أعمالنا</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#contact">تواصل معنا</a>
+        <div class="mobile-menu-actions">
+            <button type="button" class="theme-toggle" aria-label="Toggle theme">
+                <span class="icon-sun">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </span>
+                <span class="icon-moon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </span>
+            </button>
+            <button type="button" class="lang-toggle">EN</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="grid-bg"></div>
+            <div class="hero-orb hero-orb-1" data-speed="0.1"></div>
+            <div class="hero-orb hero-orb-2" data-speed="0.15"></div>
+            <div class="hero-orb hero-orb-3" data-speed="0.08"></div>
+            <div class="hero-orb hero-orb-4" data-speed="0.12"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-up" data-delay="0.2">
+                <span class="badge-flag">🇸🇦</span>
+                <span class="badge-text">شركة سعودية رائدة — رؤية 2030</span>
+                <span class="badge-pulse"></span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line title-line-1">
+                    <span class="word glitch-word" data-text="حيث">حيث</span>
+                    <span class="word glitch-word" data-text="تتحول">تتحول</span>
+                    <span class="word glitch-word gradient-text" data-text="الأفكار">الأفكار</span>
+                </span>
+                <span class="title-line title-line-2">
+                    <span class="word glitch-word" data-text="إلى">إلى</span>
+                    <span class="word glitch-word" data-text="تجارب">تجارب</span>
+                    <span class="word glitch-word gradient-text" data-text="مُبهرة">مُبهرة</span>
+                </span>
+            </h1>
+
+            <p class="hero-subtitle animate-fade-up" data-delay="0.8">
+                في عالم يعتمد على الانطباع الأول والظهور القوي، نصنع تجارب تُبهر الجمهور وتُبرز هوية العلامات التجارية.
+                من معارض مميزة، وفعاليات واسعة، إلى بوثات مبتكرة وإضاءات نيون خلّابة — نقدّم حلولاً متكاملة تتجاوز التصميم إلى خلق تجربة كاملة تعيش في الذاكرة.
+            </p>
+
+            <p class="hero-tagline en-text animate-fade-up" data-delay="1">
+                <span class="tagline-voltage">VOLTAGE</span>
+                <span class="tagline-separator">—</span>
+                <span class="tagline-slogan">Creativity Engineered</span>
+            </p>
+
+            <div class="hero-ctas animate-fade-up" data-delay="1.2">
+                <a href="#contact" class="btn-primary">
+                    <span class="btn-text">ابدأ مشروعك</span>
+                    <span class="btn-charge"></span>
+                    <span class="btn-particles"></span>
+                </a>
+                <a href="#services" class="btn-secondary">
+                    <span class="btn-text">استكشف خدماتنا</span>
+                    <span class="btn-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <div class="hero-scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span class="scroll-text">استكشف المزيد</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="stats-grid container">
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-pulse"></div>
+                </div>
+                <div class="stat-number" data-target="250" data-suffix="+">0</div>
+                <div class="stat-label">مشروع منجز</div>
+                <div class="stat-glow"></div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-pulse"></div>
+                </div>
+                <div class="stat-number" data-target="15" data-suffix="+">0</div>
+                <div class="stat-label">سنوات خبرة</div>
+                <div class="stat-glow"></div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">💡</div>
+                    <div class="stat-pulse"></div>
+                </div>
+                <div class="stat-number" data-target="500" data-suffix="+">0</div>
+                <div class="stat-label">لافتة نيون</div>
+                <div class="stat-glow"></div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-pulse"></div>
+                </div>
+                <div class="stat-number" data-target="100" data-suffix="%">0</div>
+                <div class="stat-label">رضا العملاء</div>
+                <div class="stat-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <section class="main-products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">تخصصاتنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">ماذا <span class="gradient-text">نقدم</span></h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">متخصصون في مجالين رئيسيين نبدع فيهما</p>
+            </div>
+
+            <div class="products-showcase">
+                <div class="product-card product-events" data-aos="fade-left">
+                    <div class="product-bg">
+                        <img src="/images/portfolio/portfolio-1.jpeg" alt="المعارض والفعاليات" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-icon">🏗️</div>
+                        <span class="product-number">01</span>
+                        <h3>المعارض والفعاليات والمؤتمرات</h3>
+                        <p>تصميم وبناء البوثات الفاخرة، إدارة الفعاليات، إنتاج المؤتمرات، أنظمة الصوت والإضاءة، شاشات LED، والديكور المتكامل</p>
+                        <ul class="product-features">
+                            <li>تصميم وتنفيذ البوثات</li>
+                            <li>إدارة الفعاليات الكاملة</li>
+                            <li>إنتاج المؤتمرات</li>
+                            <li>شاشات LED عالية الدقة</li>
+                            <li>أنظمة الصوت والإضاءة</li>
+                        </ul>
+                        <a href="#services" class="product-cta">
+                            <span>استكشف الخدمات</span>
+                            <span class="cta-circuit"></span>
+                        </a>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+
+                <div class="product-card product-neon" data-aos="fade-right">
+                    <div class="product-bg">
+                        <img src="/images/portfolio/portfolio-3.jpeg" alt="إضاءات النيون" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-icon">💡</div>
+                        <span class="product-number">02</span>
+                        <h3>إضاءات النيون والـ RGB</h3>
+                        <p>تصميم وتصنيع لافتات النيون المخصصة، واجهات ضوئية مبتكرة، ديكورات RGB ديناميكية، وحلول إضاءة فنية لكل المساحات</p>
+                        <ul class="product-features">
+                            <li>لافتات نيون مخصصة</li>
+                            <li>واجهات ضوئية للمعارض</li>
+                            <li>ديكورات RGB حركية</li>
+                            <li>أنفاق وجدران ضوئية</li>
+                            <li>إضاءة معمارية فنية</li>
+                        </ul>
+                        <a href="#services" class="product-cta">
+                            <span>اطلب تصميمك</span>
+                            <span class="cta-circuit"></span>
+                        </a>
+                    </div>
+                    <div class="card-border-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">من نحن</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">حكايتنا <span class="gradient-text">وهويتنا</span></h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <h3>مؤسسة فولتج لتنظيم المعارض والمؤتمرات</h3>
+                    <p>
+                        نحن، مؤسسة فولتج لتنظيم المعارض والمؤتمرات، بدأنا رحلتنا الإبداعية مع العديد من الجهات الحكومية والخاصة. ومع تحقيق رؤية المملكة العربية السعودية في قطاع السياحة والفعاليات والمعارض، كنا الشريك المناسب لعملائنا في إدارة فعالياتهم التجارية.
+                    </p>
+                    <p>
+                        من خلال فريق محترف، وورش مجهّزة، وتقنيات حديثة، نصنع في فولتج بيئات ديناميكية نابضة بالحياة — بدءاً من الفكرة، مروراً بالتصميم الهندسي، وصولاً إلى التنفيذ والإخراج النهائي.
+                    </p>
+
+                    <h4 class="about-subtitle">رؤيتنا</h4>
+                    <p>أن نكون نموذجاً رائداً في صناعة الفعاليات وتحقيق التجارب الرائعة في المملكة ودول مجلس التعاون الخليجي</p>
+
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>جودة لا تُنافس</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>تنفيذ سريع واحترافي</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>التزام تام بالمواعيد</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>فريق محترف ومتخصص</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>حلول متكاملة بدون أطراف خارجية</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            <span>خبرة واسعة في السوق السعودي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual" data-aos="fade-left">
+                    <div class="about-image-wrapper">
+                        <img src="/images/portfolio/portfolio-2.jpeg" alt="فولتج - معرض" class="about-image" loading="lazy">
+                        <div class="image-frame"></div>
+                        <div class="image-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients" id="clients">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">شركاؤنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">ثقة <span class="gradient-text">العلامات الكبرى</span></h2>
+            </div>
+
+            <p class="clients-intro" data-aos="fade-up" data-aos-delay="200">
+                تشرّفنا بخدمة نخبة من الجهات الحكومية والشركات الكبرى والعلامات التجارية العالمية
+            </p>
+
+            <div class="clients-grid">
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="0">
+                    <img src="/images/clients/aramex.png" alt="Aramex" loading="lazy">
+                </div>
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="/images/clients/snapchat.png" alt="Snapchat" loading="lazy">
+                </div>
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="/images/clients/sab.png" alt="SAB" loading="lazy">
+                </div>
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="/images/clients/salla.png" alt="Salla" loading="lazy">
+                </div>
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="/images/clients/misk.png" alt="MISK" loading="lazy">
+                </div>
+                <div class="client-logo" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="/images/clients/neom.png" alt="NEOM" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">خدماتنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">حلول <span class="gradient-text">شاملة للمعارض والفعاليات</span></h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">نقدم خدمات احترافية من الفكرة وحتى التنفيذ، صُنعت بفخر في السعودية</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-icon">🏗️</div>
+                    <h3>تصميم وتنفيذ البوثات</h3>
+                    <p>بوثات فاخرة بهياكل خشبية ومعدنية، أعمال طباعة وهوية بصرية، إضاءة نيون، شاشات LED، مناطق VIP، وطاولات استقبال مخصصة.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">🎨</div>
+                    <h3>ديكور المعارض والمؤتمرات</h3>
+                    <p>تصاميم ديكور متكاملة، مداخل احترافية، منصات عرض، خلفيات فنية، أثاث خاص بالفعاليات، وتنفيذ الهوية البصرية الكاملة.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+
+                <div class="service-card featured" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">🖥️</div>
+                    <h3>شاشات العرض LED</h3>
+                    <p>شاشات P1.9 / P2.6 داخلية وخارجية، أعمدة رقمية، جدران عرض كاملة، شاشات مخصصة للأجنحة والمعارض — بدقة استثنائية.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">🔊</div>
+                    <h3>أنظمة الصوت</h3>
+                    <p>مكبرات صوت عالية الأداء، مايكروفونات احترافية، معالجة صوت احترافية، أجهزة تشغيل متقدمة — بإدارة مهندسي صوت محترفين.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">🎭</div>
+                    <h3>أنظمة المسارح</h3>
+                    <p>منصات عرض، خلفيات LED متطورة، إضاءة مسرحية، مقاعد وتنظيم الجلسات، والتحكم الفني خلال الحدث — تجربة مسرحية راقية.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">💡</div>
+                    <h3>أنظمة الإضاءة</h3>
+                    <p>إضاءة ذكية، RGB Pixel، إضاءة معمارية فنية، برمجة ضوء ومؤثرات، لوحات نيون مخصصة — بخامات عالية الجودة وإضاءة قوية.</p>
+                    <div class="service-glow"></div>
+                    <div class="service-circuit"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">أعمالنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">أبرز <span class="gradient-text">مشاريعنا</span></h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">نماذج من أعمالنا في المعارض والفعاليات وإضاءات النيون</p>
+            </div>
+
+            <div class="portfolio-filters" data-aos="fade-up" data-aos-delay="300">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    <span class="filter-text">الكل</span>
+                    <span class="filter-glow"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="exhibition">
+                    <span class="filter-text">معارض</span>
+                    <span class="filter-glow"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="event">
+                    <span class="filter-text">فعاليات</span>
+                    <span class="filter-glow"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="neon">
+                    <span class="filter-text">نيون</span>
+                    <span class="filter-glow"></span>
+                </button>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-category="event" data-aos="zoom-in">
+                    <img src="/images/portfolio/portfolio-1.jpeg" alt="بوليفارد الرياض" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">فعالية</span>
+                        <h4 class="portfolio-title">بوليفارد الرياض 2023</h4>
+                        <p class="portfolio-meta">مسارات ضوئية تفاعلية وجدران نيون</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+
+                <div class="portfolio-card" data-category="neon" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="/images/portfolio/portfolio-2.jpeg" alt="سناب شات" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">نيون</span>
+                        <h4 class="portfolio-title">مقر سناب شات — الرياض</h4>
+                        <p class="portfolio-meta">نيون مخصص وديكور عصري</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+
+                <div class="portfolio-card" data-category="exhibition" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="/images/portfolio/portfolio-3.jpeg" alt="أصول العقارية" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">معرض</span>
+                        <h4 class="portfolio-title">أصول العقارية 2025</h4>
+                        <p class="portfolio-meta">تصميم معماري بإضاءة ديناميكية</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+
+                <div class="portfolio-card" data-category="event" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="/images/portfolio/portfolio-4.jpeg" alt="مؤسسة مسك" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">فعالية</span>
+                        <h4 class="portfolio-title">مؤسسة مسك 2022</h4>
+                        <p class="portfolio-meta">هوية بصرية فاخرة وتصميم مميز</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+
+                <div class="portfolio-card" data-category="exhibition" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="/images/portfolio/portfolio-5.jpeg" alt="استثمر في السعودية" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">معرض</span>
+                        <h4 class="portfolio-title">استثمر في السعودية 2025</h4>
+                        <p class="portfolio-meta">أعمدة رقمية وشاشات تفاعلية</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+
+                <div class="portfolio-card" data-category="neon" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="/images/portfolio/portfolio-6.jpeg" alt="أرامكس" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-tag">نيون</span>
+                        <h4 class="portfolio-title">مقر أرامكس الرئيسي</h4>
+                        <p class="portfolio-meta">إضاءات نيون عالية الجودة</p>
+                    </div>
+                    <div class="portfolio-circuit"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">آلية العمل</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">كيف <span class="gradient-text">نعمل</span></h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">خطوات مدروسة من الفكرة وحتى التنفيذ الاحترافي</p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="timeline-line">
+                    <div class="timeline-progress"></div>
+                </div>
+
+                <div class="process-step" data-step="1">
+                    <div class="step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+                    <div class="process-number">
+                        <span>1</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="process-content">
+                        <h3>الفكرة والدراسة</h3>
+                        <p>استقبال رؤية العميل وتحويلها إلى مخطط إبداعي متكامل يحقق أهدافه.</p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="2">
+                    <div class="step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+                    <div class="process-number">
+                        <span>2</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="process-content">
+                        <h3>التصميم الهندسي</h3>
+                        <p>نماذج ثلاثية الأبعاد، مخططات فنية، خرائط إضاءة، ومواصفات تفصيلية.</p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="3">
+                    <div class="step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+                    <div class="process-number">
+                        <span>3</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="process-content">
+                        <h3>مرحلة التصنيع</h3>
+                        <p>تنفيذ جميع المكوّنات في ورشنا باستخدام أحدث التقنيات وأعلى درجات الدقة.</p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="4">
+                    <div class="step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+                    <div class="process-number">
+                        <span>4</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="process-content">
+                        <h3>التركيب في الموقع</h3>
+                        <p>فريق تنفيذي محترف يتولى جميع عمليات التركيب والتشغيل في موقع الفعالية.</p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="5">
+                    <div class="step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+                    <div class="process-number">
+                        <span>5</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="process-content">
+                        <h3>إدارة يوم الفعالية</h3>
+                        <p>تشغيل كامل: صوت، ضوء، حركة، استقبال — مع متابعة مستمرة لضمان الكمال.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities" id="capabilities">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">قدراتنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">قدراتنا <span class="gradient-text">التقنية</span></h2>
+            </div>
+
+            <div class="capabilities-grid">
+                <div class="capability-card" data-aos="flip-left" data-aos-delay="0">
+                    <h4>🖥️ الشاشات الرقمية LED</h4>
+                    <ul>
+                        <li>دقة عالية P1.9 • P2.6</li>
+                        <li>خيارات متعددة للمقاسات</li>
+                        <li>أنظمة تركيب آمنة</li>
+                        <li>صناديق حماية احترافية</li>
+                    </ul>
+                    <div class="capability-glow"></div>
+                </div>
+
+                <div class="capability-card" data-aos="flip-left" data-aos-delay="100">
+                    <h4>🔊 هندسة الصوت</h4>
+                    <ul>
+                        <li>أجهزة متقدمة</li>
+                        <li>توزيع صوتي مثالي</li>
+                        <li>معالجة صوت احترافية</li>
+                    </ul>
+                    <div class="capability-glow"></div>
+                </div>
+
+                <div class="capability-card" data-aos="flip-left" data-aos-delay="200">
+                    <h4>💡 الإضاءة الاحترافية</h4>
+                    <ul>
+                        <li>إضاءة ذكية</li>
+                        <li>RGB Pixel</li>
+                        <li>إضاءة معمارية</li>
+                        <li>برمجة ومؤثرات</li>
+                    </ul>
+                    <div class="capability-glow"></div>
+                </div>
+
+                <div class="capability-card" data-aos="flip-left" data-aos-delay="300">
+                    <h4>🛠️ ورش التصنيع</h4>
+                    <ul>
+                        <li>قصّ CNC</li>
+                        <li>نجارة ولحام معادن</li>
+                        <li>دهانات وتشطيب</li>
+                        <li>طباعة وتنفيذ الهوية</li>
+                    </ul>
+                    <div class="capability-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-aos="fade-up">قيمنا</div>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">ما <span class="gradient-text">يميزنا</span></h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="value-icon">🚀</div>
+                    <h4>التطوير المستمر</h4>
+                    <p>نحدّث أدواتنا ونرفع جاهزيتنا باستمرار</p>
+                    <div class="value-glow"></div>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-icon">💡</div>
+                    <h4>الابتكار</h4>
+                    <p>نبحث دائماً عن أفكار جديدة وأبعاد بصرية مبتكرة</p>
+                    <div class="value-glow"></div>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-icon">🎨</div>
+                    <h4>الإبداع</h4>
+                    <p>هوية بصرية مميزة في كل مشروع</p>
+                    <div class="value-glow"></div>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-icon">❤️</div>
+                    <h4>الشغف</h4>
+                    <p>نعيش كل مشروع وكأنه أول مشروع في مسيرتنا</p>
+                    <div class="value-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision">
+        <div class="container">
+            <div class="vision-content" data-aos="zoom-in">
+                <h2>رؤيتنا</h2>
+                <p>
+                    أن نكون نموذجاً رائداً في صناعة الفعاليات وتحقيق التجارب الرائعة في المملكة ودول مجلس التعاون الخليجي
+                </p>
+                <div class="vision-quote">
+                    <span class="en-text">"VOLTAGE — We Build Experiences That Last"</span>
+                </div>
+                <div class="vision-particles"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info" data-aos="fade-right">
+                    <h2>جاهز لبناء<br><span class="gradient-text">شيء مذهل؟</span></h2>
+                    <p class="subtitle gold-text">Ready to Build Something Extraordinary?</p>
+                    <p>
+                        مرحباً بك دائماً — فريقنا مستعد لخدمتك.
+                        دعنا نناقش مشروعك القادم سواء كان معرضاً، فعالية، أو لافتة نيون مخصصة.
+                    </p>
+
+                    <div class="contact-methods">
+                        <a href="tel:+966505518104" class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div class="contact-method-text">
+                                <strong>هاتف</strong>
+                                <span dir="ltr">+966 505 518 104</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:+966559459443" class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div class="contact-method-text">
+                                <strong>هاتف</strong>
+                                <span dir="ltr">+966 559 459 443</span>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/966559459443" class="contact-method">
+                            <div class="contact-method-icon">💬</div>
+                            <div class="contact-method-text">
+                                <strong>واتساب</strong>
+                                <span dir="ltr">+966 559 459 443</span>
+                            </div>
+                        </a>
+
+                        <a href="mailto:VOLTAGE.BRIGHT.V@GMAIL.COM" class="contact-method">
+                            <div class="contact-method-icon">✉️</div>
+                            <div class="contact-method-text">
+                                <strong>البريد الإلكتروني</strong>
+                                <span>VOLTAGE.BRIGHT.V@GMAIL.COM</span>
+                            </div>
+                        </a>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📍</div>
+                            <div class="contact-method-text">
+                                <strong>الموقع</strong>
+                                <span>الرياض — المملكة العربية السعودية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">الاسم</label>
+                                <input type="text" id="name" name="name" required placeholder="اسمك الكريم">
+                                <div class="input-focus-glow"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الجوال</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+966 5X XXX XXXX">
+                                <div class="input-focus-glow"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company">الشركة</label>
+                                <input type="text" id="company" name="company" placeholder="اسم الشركة (اختياري)">
+                                <div class="input-focus-glow"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">نوع الخدمة</label>
+                                <select id="service" name="service">
+                                    <option value="">اختر الخدمة...</option>
+                                    <option value="booth">تصميم وبناء بوث</option>
+                                    <option value="neon">إضاءات نيون</option>
+                                    <option value="event">إدارة فعالية</option>
+                                    <option value="conference">إنتاج مؤتمر</option>
+                                    <option value="led">شاشات LED</option>
+                                    <option value="sound">أنظمة صوت وإضاءة</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                                <div class="input-focus-glow"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">تفاصيل المشروع</label>
+                            <textarea id="message" name="message" placeholder="أخبرنا عن مشروعك، الأبعاد، تواريخ الفعالية، الميزانية التقريبية..."></textarea>
+                            <div class="input-focus-glow"></div>
+                        </div>
+
+                        <button type="submit" class="form-submit" id="submitBtn">
+                            <span class="btn-text">إرسال الطلب</span>
+                            <span class="btn-loading">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                </svg>
+                            </span>
+                            <span class="btn-success">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                                تم الإرسال!
+                            </span>
+                            <span class="btn-charge"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content container">
+            <div class="footer-brand">
+                <div class="footer-logo">VOLTAGE</div>
+                <div class="footer-tagline">فولتج — نبني لك تجربة تبقى في الذاكرة</div>
+            </div>
+
+            <div class="footer-links">
+                <a href="#about">من نحن</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#portfolio">أعمالنا</a>
+                <a href="#contact">تواصل معنا</a>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://instagram.com/voltage.bright.v" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/966559459443" aria-label="WhatsApp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                </a>
+                <a href="mailto:voltag.bright.v@gmail.com" aria-label="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-copy">
+            <p>© 2025 VOLTAGE — جميع الحقوق محفوظة | صُنع بـ ⚡ في السعودية</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/js/main.js"></script>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "VOLTAGE",
+        "alternateName": "فولتج",
+        "url": "https://voltage.sa",
+        "description": "شركة سعودية رائدة في تصميم وتنفيذ البوثات، إدارة الفعاليات، إنتاج المؤتمرات، وإضاءات النيون",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Riyadh",
+            "addressCountry": "SA"
+        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": "+966-505-518-104",
+                "contactType": "customer service",
+                "availableLanguage": ["Arabic", "English"]
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": "+966-559-459-443",
+                "contactType": "sales"
+            }
+        ],
+        "sameAs": [
+            "https://instagram.com/voltage.bright.v"
+        ]
+    }
+    </script>
+</body>
+</html>
